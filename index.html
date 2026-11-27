@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NodeCraft — вбудовані автомобільні системи</title>
+  <meta name="description" content="NodeCraft проєктує і впроваджує автомобільні вбудовані системи: ECU, паркувальні асистенти, ADAS малої швидкості.">
+  <style>
+    :root {
+      --navy: #10233f;
+      --ink: #173049;
+      --muted: #5c6e84;
+      --blue: #127fbe;
+      --cyan: #2ea3d6;
+      --line: #d7e3ee;
+      --soft: #f3f7fb;
+      --bg: #f7fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 17px/1.55 "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 7vw;
+      background: rgba(247, 250, 252, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand b { display: block; letter-spacing: 0.04em; font-size: 15px; color: var(--navy); }
+    .brand .word > span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+    .nav a { text-decoration: none; color: var(--ink); font-size: 14px; }
+    .nav a:hover { color: var(--blue); }
+    main { padding: 0 7vw 72px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 54px 0 20px; }
+    .kicker { margin: 0 0 10px; color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 0 0 14px; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.035em; color: var(--navy); }
+    .lead { margin: 0 0 22px; font-size: 18px; color: var(--muted); max-width: 40rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 11px 18px; font-weight: 650; }
+    .btn.primary { background: var(--navy); color: #fff; }
+    .btn.ghost { border: 1px solid var(--line); background: #fff; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .panel svg { width: 100%; height: auto; display: block; }
+    .pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .pill { background: var(--soft); border-radius: 12px; padding: 12px; }
+    .pill b { display: block; color: var(--navy); }
+    .pill span { color: var(--muted); font-size: 14px; }
+    .stats, .grid3, .grid2, .locs { display: grid; gap: 12px; }
+    .stats { grid-template-columns: repeat(4, 1fr); margin: 28px 0; }
+    .stat, .card, .loc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .stat b { display: block; font-size: 28px; color: var(--navy); letter-spacing: -0.03em; }
+    .stat span, .card p, .loc span { color: var(--muted); }
+    section { margin-top: 42px; scroll-margin-top: 78px; }
+    h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.03em; color: var(--navy); }
+    .sub { margin: 0 0 16px; color: var(--muted); max-width: 42rem; }
+    .grid3 { grid-template-columns: repeat(3, 1fr); }
+    .grid2 { grid-template-columns: 1.2fr 0.8fr; }
+    .card h3, .step h3 { margin: 8px 0 6px; font-size: 18px; }
+    .num { color: var(--blue); font-weight: 750; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag { background: var(--soft); border-radius: 999px; padding: 6px 10px; font-size: 14px; }
+    .locs { grid-template-columns: repeat(5, 1fr); }
+    .loc b { display: block; }
+    .ew { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 16px; background: var(--navy); color: #fff; border-radius: 20px; padding: 22px; }
+    .ew p { color: #d5e2ee; margin: 8px 0 0; }
+    .ew a { color: #fff; }
+    footer { padding: 28px 7vw 40px; color: var(--muted); border-top: 1px solid var(--line); }
+    footer b { color: var(--navy); }
+    @media (max-width: 980px) {
+      .nav { flex-wrap: wrap; }
+      .nav ul { flex-wrap: wrap; gap: 10px 14px; }
+      .hero, .grid2, .ew, .steps { grid-template-columns: 1fr; }
+      .stats, .grid3, .locs { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats, .grid3, .locs, .pills { grid-template-columns: 1fr; }
+      main, .nav, footer { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="4" fill="#127fbe"/>
+        <circle cx="8" cy="11" r="3" fill="#10233f"/>
+        <circle cx="28" cy="11" r="3" fill="#10233f"/>
+        <circle cx="8" cy="26" r="3" fill="#10233f"/>
+        <circle cx="28" cy="26" r="3" fill="#10233f"/>
+        <path d="M11 12.5 15 16M25 12.5 21 16M11 24.5 15 21M25 24.5 21 21" stroke="#2ea3d6" stroke-width="1.4"/>
+      </svg>
+      <span class="word">
+        <b>NODECRAFT</b>
+        <span>Embedded automotive</span>
+      </span>
+    </a>
+    <ul>
+      <li><a href="#company">Компанія</a></li>
+      <li><a href="#work">Компетенції</a></li>
+      <li><a href="#process">Процес</a></li>
+      <li><a href="#stack">Стек</a></li>
+      <li><a href="#ew">2027</a></li>
+    </ul>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="kicker">Технологічний партнер автомобільної індустрії</p>
+        <h1>Розробка та впровадження вбудованих систем</h1>
+        <p class="lead">Проєктуємо електронні блоки керування і доводимо їх до серії: архітектура, прошивка, плата і випробування на стенді.</p>
+        <div class="actions">
+          <a class="btn primary" href="#process">Шлях проєкту</a>
+          <a class="btn ghost" href="#contact">Контакт</a>
+        </div>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Схема автомобіля з ультразвуковими датчиками">
+          <rect width="640" height="300" fill="#f3f7fb" rx="12"/>
+          <path d="M40 230 H600" stroke="#d7e3ee" stroke-width="2"/>
+          <path d="M70 250 H590 M70 268 H590" stroke="#e4edf5" stroke-width="1"/>
+          <path d="M150 168 H470 Q520 168 545 150 L575 150 Q600 150 600 176 V196 Q600 214 575 214 H150 Q110 214 96 190 L90 176 Q86 160 120 158 Z" fill="none" stroke="#10233f" stroke-width="3"/>
+          <path d="M230 168 V132 Q250 108 310 108 H400 Q455 108 470 140 V168" fill="none" stroke="#10233f" stroke-width="3"/>
+          <circle cx="210" cy="214" r="28" fill="#fff" stroke="#127fbe" stroke-width="3"/>
+          <circle cx="500" cy="214" r="28" fill="#fff" stroke="#127fbe" stroke-width="3"/>
+          <path d="M78 176 q-28 0 -28 22" fill="none" stroke="#2ea3d6" stroke-width="2"/>
+          <path d="M64 168 q-40 8 -40 36" fill="none" stroke="#2ea3d6" stroke-width="2" opacity="0.7"/>
+          <path d="M600 176 q28 0 28 22" fill="none" stroke="#2ea3d6" stroke-width="2"/>
+          <rect x="300" y="78" width="86" height="22" rx="6" fill="#127fbe"/>
+          <text x="343" y="93" text-anchor="middle" fill="#fff" font-size="12" font-family="Segoe UI">ECU</text>
+        </svg>
+        <div class="pills">
+          <div class="pill"><b>З 2015 року</b><span>Київ — головний офіс розробки</span></div>
+          <div class="pill"><b>До серії</b><span>Архітектура, плата, HIL, поле</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>520</b><span>спеціалістів у п’яти містах</span></div>
+      <div class="stat"><b>50+</b><span>комерційних програм з 2015 року</span></div>
+      <div class="stat"><b>6</b><span>кроків від вимог до підтримки</span></div>
+      <div class="stat"><b>ASIL</b><span>безпеку підтверджуємо HARA, не гаслом</span></div>
+    </div>
+
+    <section id="company">
+      <h2>Компанія</h2>
+      <p class="sub">NodeCraft — інжинірингова компанія автомобільних вбудованих систем. Нижче те, на чому тримається пропозиція: навіщо компанія існує, у якій сфері працює і як зібрана.</p>
+      <div class="grid2">
+        <article class="card">
+          <p class="kicker">Мета</p>
+          <h3>Довести ECU до серії, а не зупинитись на демо</h3>
+          <p>До кінця 2028 року компанія хоче здати в серійне виробництво щонайменше десять блоків рівня, який підтвердить аналіз небезпек. Орієнтир для паркувальних функцій — часто ASIL A або B, і це треба довести, а не вписати в слайд.</p>
+        </article>
+        <article class="card">
+          <p class="kicker">Сфера і склад</p>
+          <h3>Автомобільна електроніка</h3>
+          <p>Електронні блоки керування, паркувальні системи, ADAS малої швидкості, суміжно — контролери батареї та зарядки. Розробка сидить у Києві. Мюнхен закриває інтеграцію з європейським замовником, Варшава і Краків — супровід, Нью-Йорк — комерційні контакти.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Компетенції</h2>
+      <p class="sub">Три напрями, які компанія бере в роботу. Поточна пропозиція йде через паркувальний блок: його можна розкласти на плату, прошивку і випробування.</p>
+      <div class="grid3">
+        <article class="card">
+          <p class="num">01</p>
+          <h3>ECU</h3>
+          <p>Блок керування під конкретну функцію автомобіля: вимоги, вибір мікроконтролера, схема, базова прошивка AUTOSAR або RTOS.</p>
+        </article>
+        <article class="card">
+          <p class="num">02</p>
+          <h3>Паркування</h3>
+          <p>Ультразвукові канали, зони попередження, запит на вже наявну камеру заднього виду. Відео на цьому блоці не обробляємо.</p>
+        </article>
+        <article class="card">
+          <p class="num">03</p>
+          <h3>ADAS малої швидкості</h3>
+          <p>Контроль зон навколо авто на маневрових швидкостях. Окремо від шосейного автопілота: інші датчики, інший рівень ризику.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>Шлях проєкту</h2>
+      <p class="sub">Той самий ланцюг, що на презентації. Кожен крок має результат, який можна показати замовнику.</p>
+      <div class="steps">
+        <article class="step"><p class="num">01</p><h3>Discovery і архітектура</h3><p>Вимоги, попередній HARA, платформа, опис архітектури плати і програм.</p></article>
+        <article class="step"><p class="num">02</p><h3>Прототип</h3><p>Макет на відлагоджувальній платі мікроконтролера і кількох датчиках. Перевіряємо принцип, не корпус.</p></article>
+        <article class="step"><p class="num">03</p><h3>Розробка</h3><p>Драйвери, прикладні компоненти, власна плата.</p></article>
+        <article class="step"><p class="num">04</p><h3>HIL</h3><p>Стенд підставляє відстані й несправності. Дивимось, чи блок не мовчить перед перешкодою.</p></article>
+        <article class="step"><p class="num">05</p><h3>Поле і сертифікація</h3><p>Виїзди на автомобілі замовника і пакет доказів під ISO 26262.</p></article>
+        <article class="step"><p class="num">06</p><h3>Супровід</h3><p>Оновлення прошивки після старту виробництва. У перший контракт не входить.</p></article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>Чим це збирається</h2>
+      <div class="grid3">
+        <article class="card">
+          <h3>Програми</h3>
+          <p>C для прошивки, Python для стендів і розбору логів.</p>
+          <div class="stack"><span class="tag">C</span><span class="tag">Python</span><span class="tag">AUTOSAR Classic</span><span class="tag">RTOS</span></div>
+        </article>
+        <article class="card">
+          <h3>Плата</h3>
+          <p>Автомобільні мікроконтролери ARM, окреме живлення з watchdog, трансивер CAN FD.</p>
+          <div class="stack"><span class="tag">S32K3</span><span class="tag">SBC</span><span class="tag">CAN FD</span></div>
+        </article>
+        <article class="card">
+          <h3>Машина</h3>
+          <p>Шина до зонального шлюзу. Датчики в бампері лишаються замовника.</p>
+          <div class="stack"><span class="tag">CAN FD</span><span class="tag">UDS</span><span class="tag">ISO 26262</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="where">
+      <h2>Де сидимо</h2>
+      <div class="locs">
+        <article class="loc"><b>Київ</b><span>310 людей. Розробка і стенди.</span></article>
+        <article class="loc"><b>Мюнхен</b><span>80. Інтеграція з європейським OEM.</span></article>
+        <article class="loc"><b>Варшава</b><span>50. Хаб інтеграції.</span></article>
+        <article class="loc"><b>Краків</b><span>40. Супровід програм.</span></article>
+        <article class="loc"><b>Нью-Йорк</b><span>40. Комерційний офіс.</span></article>
+      </div>
+    </section>
+
+    <section id="ew">
+      <div class="ew">
+        <div>
+          <p class="kicker" style="color:#8fd0f0">Справжня виставка</p>
+          <h2 style="color:#fff">embedded world 2027</h2>
+          <p>16–18 березня 2027, виставковий центр Нюрнберга. Їдемо відвідувачем: постер, візитки і призначена розмова з замовником паркувального блока. Окремого стенда в цій історії немає.</p>
+        </div>
+        <div>
+          <p><b>Організатор</b><br>NürnbergMesse</p>
+          <p><a href="https://www.embedded-world.de/en/all-about-the-exhibition">Сторінка виставки</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Контакт</h2>
+      <div class="card">
+        <p>Системний архітектор напряму паркувальних систем.</p>
+        <p><b>Дяченко Денис Дмитрович</b>, група ТВ-42<br><a href="mailto:denys_diachenko@nodecrast.com">denys_diachenko@nodecrast.com</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <b>NodeCraft</b> — вигадана компанія для індивідуальної роботи. Цифри штату і бюджету узгоджені між сторінкою, презентацією і листами. Чужі товарні знаки на сайті не використовуються.
+  </footer>
+</body>
+</html>
